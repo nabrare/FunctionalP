@@ -1,0 +1,58 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f7f3; color: #173029;
+  font: 16px/1.55 system-ui, sans-serif; }
+header { display: flex; gap: 16px; align-items: center;
+  padding: 18px 5%; background: #173d32; color: white; }
+header strong { font-size: 21px; }
+small { display: block; color: #d6e8df; }
+.badge { margin-left: auto; font-size: 12px; letter-spacing: 1px; }
+button, input, select { font: inherit; border-radius: 8px; }
+button { cursor: pointer; background: #21664d; color: white;
+  border: 1px solid #21664d; padding: 10px 16px; }
+button:hover { background: #174833; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #d19e15; outline-offset: 3px; }
+nav { padding: 12px 5%; background: #e1ece4; }
+nav button { margin: 4px; }
+nav button[aria-current="page"] { background: #122e24; }
+main { max-width: 1120px; margin: 0 auto; padding: 30px 24px; }
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.2;
+  margin: 6px 0 16px; }
+h2 { margin-top: 0; } h3 { margin-bottom: 8px; }
+.eyebrow { color: #3d6b52; font-size: 12px; letter-spacing: 2px; }
+.intro { margin-bottom: 24px; }
+form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px; padding: 22px; border-radius: 14px;
+  background: white; border: 1px solid #cddcd2; }
+label { font-size: 14px; font-weight: 600; }
+input, select { display: block; width: 100%; margin-top: 6px;
+  border: 1px solid #9daf9f; padding: 9px; background: white; }
+form button { align-self: end; }
+.screen { padding: 24px; background: white; border-radius: 14px;
+  border: 1px solid #cddcd2; margin-top: 24px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px; }
+.card { padding: 16px; background: #eef5ef; border-radius: 9px; }
+.card b { display: block; font-size: 25px; }
+.alert { padding: 9px 12px; border-left: 4px solid #aa6811;
+  background: #fff4df; margin: 8px 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere;
+  font: 13px/1.6 ui-monospace, monospace; padding: 16px;
+  background: #f0f4f1; border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #d7e1d9; }
+.scroll { overflow-x: auto; }
+#error { color: #9e2921; font-weight: 600; }
+footer { text-align: center; padding: 20px; color: #4d6357; }
+[hidden] { display: none !important; }
+@media (max-width: 700px) {
+  form, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main { padding: 20px 12px; } .screen { padding: 18px; }
+  .badge { display: none; }
+}
+@media (max-width: 380px) {
+  form, .cards { grid-template-columns: 1fr; }
+}
+
+/* Allow date/time controls to fit the existing phone grid. */
+label, input, select { min-width: 0; }

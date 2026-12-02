@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Greenhouse — Labs 5, 6, 7 guide</title><style>
+:root{color-scheme:light}body{font:17px/1.65 system-ui,sans-serif;color:#193b31;background:#f3f7f4;margin:0;padding:22px}main{max-width:830px;margin:auto}h1{font-size:1.8rem;line-height:1.2}h2{margin-top:2.4em;border-top:2px solid #cee2d7;padding-top:18px;line-height:1.3}code{font-size:.86em;background:#e5eee8;padding:2px 4px;border-radius:3px}pre{background:#e5eee8;padding:14px;overflow-x:auto;border-radius:8px;line-height:1.5}pre code{padding:0}table{border-collapse:collapse;width:100%;font-size:.88em;table-layout:fixed}td,th{padding:9px;text-align:left;border:1px solid #bcd0c5;overflow-wrap:anywhere}th{background:#deebe3}p,li{overflow-wrap:anywhere}a{color:#21694e}@media print{body{background:white;font-size:11pt}h2{break-after:avoid}pre,tr{break-inside:avoid}}
+</style></head><body><main><h1 id="labs-5-6-and-7-explanation-and-teacher-guide">Labs 5, 6 and 7 — explanation and teacher guide</h1>
+<p>This guide covers only the new labs. The existing Word document explains Labs 1–4.</p>
+<h2 id="how-the-files-connect">How the files connect</h2>
+<table>
+<thead>
+<tr>
+<th>File or folder</th>
+<th>Its job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/domain.py</code></td>
+<td>Existing immutable Reading, Command, Event and other records</td>
+</tr>
+<tr>
+<td><code>core/lazy.py</code></td>
+<td>Lab 5 generator and hysteresis logic</td>
+</tr>
+<tr>
+<td><code>core/frp.py</code></td>
+<td>Lab 6 event bus and pure state transformations</td>
+</tr>
+<tr>
+<td><code>core/compose.py</code></td>
+<td>Lab 7 compose and pipe helpers</td>
+</tr>
+<tr>
+<td><code>core/service.py</code></td>
+<td>Lab 7 thin Control, Alert and Report service classes</td>
+</tr>
+<tr>
+<td><code>core/report.py</code></td>
+<td>Pure selection, calculation, alert and report stages</td>
+</tr>
+<tr>
+<td><code>greenhouse/demos_567.py</code></td>
+<td>Connects real core functions to reproducible demonstration data</td>
+</tr>
+<tr>
+<td><code>greenhouse/lab5.py</code>, <code>lab6.py</code>, <code>lab7.py</code></td>
+<td>Imports/exports and terminal launchers; start here, then open the core implementation</td>
+</tr>
+<tr>
+<td><code>app/main.py</code></td>
+<td>Receives website requests and returns JSON</td>
+</tr>
+<tr>
+<td><code>web/app.js</code></td>
+<td>Sends requests and puts results into the existing green website</td>
+</tr>
+<tr>
+<td><code>tests/test_lab5.py</code>, <code>test_lab6.py</code>, <code>test_lab7.py</code></td>
+<td>Checks the code's behavior and edge cases</td>
+</tr>
+</tbody>
+</table>
+<p>When you click a button, JavaScript calls an API route in <code>app/main.py</code>. That calls a demo in <code>greenhouse/demos_567.py</code>, which uses functions in <code>core/</code>. The result returns as JSON and the page displays it. Tests call those functions directly with controlled inputs and compare actual and expected results. A test file checks a lab; the core file implements it.</p>
+<h2 id="lab-5-lazy-evaluation-generators-and-hysteresis">Lab 5 — lazy evaluation, generators and hysteresis</h2>
+<p><strong>Main idea:</strong> process readings only when the next result is requested, and avoid switching a device rapidly around one threshold.</p>
+<p>Open <strong><code>core/lazy.py</code></strong>. First show the complete small <code>iter_readings</code> function. Its important part is:</p>
+<pre><code class="language-python">for reading in readings:
+    if pred(reading):
+        yield reading
+</code></pre>
+<p><code>pred</code> is a function deciding whether a reading matches. <code>yield</code> returns one reading and pauses the function. Calling the generator does not process every reading. Iteration resumes from the pause when the consumer asks again. A tuple already exists as input; laziness concerns processing it, and the controller also accepts a generator stream.</p>
+<p>Next show <strong><code>lazy_hysteresis_control</code></strong>, especially its <code>active</code> and <code>last_change</code> state, the threshold conditions, elapsed-time check and <code>yield Command(...)</code>.</p>
+<p>For the demo pump, soil humidity <strong>40 or lower turns ON</strong>, <strong>45 or higher turns OFF</strong>. Between 40 and 45 it retains its previous state. This two-threshold behavior is <strong>hysteresis</strong>: one small fluctuation cannot keep reversing a device. A second rule requires at least <strong>3 minutes</strong> between changes. The first ON can happen immediately. Later changes must satisfy both threshold and time rules. Each actuator has its own state and last-change timestamp.</p>
+<p>The generator remembers local state while it is paused. It does not alter the caller's readings, rules or profile. It emits commands only when state changes, rather than repeating ON for every low reading.</p>
+<p><strong>Then show <code>lazy_demo</code> in <code>greenhouse/demos_567.py</code>.</strong> The view takes a limited number of commands using <code>islice</code>, then converts those results to a tuple for JSON. The controller never creates a complete list of the incoming stream. Several readings may be needed before one command is yielded.</p>
+<p><strong>On the laptop:</strong> Pipelines → Lab 5 → keep 3 minutes and request 2 commands. It consumes <strong>4 of 10 readings</strong>. Request 4 commands: it consumes <strong>10 of 10</strong>, switching ON/OFF at 12:00, 12:03, 12:06 and 12:09. Reports shows the latest lazy result.</p>
+<p><strong>What to say:</strong> “The consumer controls how far this generator runs. Hysteresis uses different ON and OFF thresholds, and a minimum interval prevents frequent switching.”</p>
+<p><strong>Test to show:</strong> <code>tests/test_lab5.py</code> verifies partial consumption, threshold boundaries, minimum intervals, independent actuators and invalid/order cases. There are 8 Lab 5 tests.</p>
+<h2 id="lab-6-event-driven-updates-and-pure-subscribers">Lab 6 — event-driven updates and pure subscribers</h2>
+<p><strong>Main idea:</strong> an event describes what happened; subscribed functions calculate the new application state.</p>
+<p>Open <strong><code>core/frp.py</code></strong> and show <code>EventBus.subscribe</code>, <code>EventBus.publish</code>, then <strong><code>on_reading</code></strong>. The central publish loop is:</p>
+<pre><code class="language-python">updated = self._state
+for handler in self._handlers[name]:
+    result = handler(event, updated)
+    updated = freeze_payload(result)
+</code></pre>
+<p><code>subscribe(name, handler)</code> registers a function for an event name. <code>publish(name, payload)</code> constructs an immutable event and runs its registered handlers in order. Each handler receives the event plus previous state and returns updated state. The bus stores that result only after all handlers succeed.</p>
+<p><code>on_reading</code> builds a new zone snapshot, then returns a new outer mapping. For example:</p>
+<pre><code class="language-python">current = {**previous, data[&quot;kind&quot;]: data[&quot;value&quot;], &quot;ts&quot;: event.ts}
+</code></pre>
+<p><code>**previous</code> copies existing fields; the following entries supply the new value and time. The returned structure is frozen, so previous state remains available and cannot be changed accidentally. Subscribers are pure transformations: they calculate from inputs without writing files or changing the old state. The bus itself coordinates changing state; it is not claimed to be a pure function.</p>
+<p><strong>Show <code>create_bus</code></strong> for wiring: READING updates zones, MODE_TICK updates modes, ACTUATE adds a command, ALERT_RAISED adds an alert, ALERT_CLEARED removes it, and DEVICE_OFFLINE/ONLINE changes device status. These are seven event types, exceeding the required minimum of two through one small common mechanism.</p>
+<p><strong>On the laptop:</strong> open Async/FRP. Press Reading and show temperature 31. Raise an alert, then clear it. Press Offline then Online and show the device panel. Actuate adds an ON command. Event history explains the sequence; Reset clears the demonstration.</p>
+<p>The browser keeps a small event history and sends it to <code>/api/events</code>. The server replays it into a fresh bus, so users do not share a global mutable bus. Refresh loses this demo history. Buttons simulate independent events: a Reading button does not automatically publish every other event. This lab demonstrates reactive event handling, not a background asynchronous worker.</p>
+<p><strong>What to say:</strong> “Publishing an event calls only its subscribers. Each subscriber returns a new immutable view state, and the interface displays that result.”</p>
+<p><strong>Test to show:</strong> <code>tests/test_lab6.py</code> checks handler order, all event types, preservation of old state, frozen payloads and atomic failure. There are 9 Lab 6 tests.</p>
+<h2 id="lab-7-function-composition-dependency-injection-and-thin-services">Lab 7 — function composition, dependency injection and thin services</h2>
+<p><strong>Main idea:</strong> combine reusable pure stages into larger operations. Keep service methods small by passing their work in as functions.</p>
+<p>Open <strong><code>core/compose.py</code></strong>. <code>pipe(x, f, g)</code> calculates <code>g(f(x))</code>, reading left to right. <code>compose(g, f)(x)</code> produces the same result, with the functions written in reverse order. With no functions, both return the unchanged input.</p>
+<p>Then show <strong><code>ControlService</code> in <code>core/service.py</code></strong>:</p>
+<pre><code class="language-python">def __init__(self, selectors, calculators, deciders):
+    self._run = compose(deciders, calculators, selectors)
+
+def control_tick(self, zone_id: str, now: str) -&gt; tuple:
+    return self._run({&quot;zone_id&quot;: zone_id, &quot;now&quot;: now})
+</code></pre>
+<p>The execution order is selector → calculator → decider. Functions are supplied to the constructor: this is <strong>dependency injection</strong>. The class does not invent its own calculations. Different functions can be supplied in a test without changing the class. This small class is a <strong>facade</strong>: a simple method provides access to a pipeline of separate stages.</p>
+<p><strong>Follow into <code>core/report.py</code>:</strong> <code>select_control</code> selects the zone/profile and latest available readings at or before the requested time. <code>calculate_control</code> reuses existing command logic and checks the operating schedule. <code>decide_control</code> returns a tuple of commands, or an empty tuple when operation is closed. Missing measurements are listed explicitly; profile midpoint defaults are used for the classroom demonstration. For default Greenhouse A the missing metric is light.</p>
+<p><strong>Also show AlertService and ReportService.</strong> The alert pipeline raises current candidates and removes resolved ones, preserving timestamps for continuing alerts. The report pipeline selects a day, aggregates it, then formats the result. Business logic lives in injected functions, rather than being duplicated inside service methods. <code>build_services</code> in <code>greenhouse/demos_567.py</code> supplies the functions and binds the seed data with <code>partial</code>.</p>
+<p><strong>Daily report:</strong> the percentage is time weighted. A sensor reading holds until its next timestamp. Example: 10 minutes outside target over 40 observed minutes is <strong>25%</strong>, regardless of how many samples there are. Coverage runs from first to last observation per sensor; it does not assume a full 24 hours. Durations across sensors are summed as sensor-minutes. With no covered duration the percentage is <code>None</code>, not a misleading 0%.</p>
+<p>The seed has readings but no real device-command history. Therefore the report replays control ticks and labels command counts as <strong>simulated command requests</strong>; alerts count new activations. These counts are not Lab 5 ON/OFF changes.</p>
+<p><strong>On the laptop:</strong> Functional Core → Lab 7 → default Greenhouse A at 12:00 → Run control tick. Show snapshot, missing fields and intermediate calculations: <strong>1 current command</strong>. Go to Reports: the selected day's historical replay has <strong>1,000 readings, 49 command requests and 14 alert activations</strong>. Those totals describe the whole observed day, while the Core command describes one selected time. Changing the current time to 23:00 closes operation and produces no current command.</p>
+<p><strong>What to say:</strong> “The service connects pure functions supplied from outside. Composition defines their order. A daily report summarizes observed time and the replay's commands and new alerts.”</p>
+<p><strong>Test to show:</strong> <code>tests/test_lab7.py</code> checks compose/pipe order, replacement dependencies, alert lifetime and a hand-calculated 25% report. There are 8 Lab 7 tests.</p>
+<h2 id="run-and-present">Run and present</h2>
+<p>Open your existing project root in VS Code. To show only one lab's test names:</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m pytest tests/test_lab5.py -v
+.\.venv\Scripts\python.exe -m pytest tests/test_lab6.py -v
+.\.venv\Scripts\python.exe -m pytest tests/test_lab7.py -v
+</code></pre>
+<p>To check everything and start the website:</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+</code></pre>
+<p>Open http://127.0.0.1:8000. Ctrl+C stops the server. <code>pytest</code> runs checks and exits; it does not launch the website. The verified complete result is <strong>71 passed</strong>: the original 42 plus 25 lab tests and 4 new API tests.</p>
+<p>For each lab, present the topic, show the main core function(s), demonstrate its website result, then show its passing tests. Start with Lab 5, followed by 6 and 7. Keep the original Labs 1–4 guide for those earlier topics. Lab 8 is not implemented in this update.</p></main></body></html>

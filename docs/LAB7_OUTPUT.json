@@ -1,0 +1,86 @@
+{
+  "snapshot": {
+    "temp": 26,
+    "hum_air": 47,
+    "hum_soil": 34.0,
+    "co2": 1170,
+    "light": 5000,
+    "zone_id": "house-a",
+    "ts": "2026-01-01T12:00",
+    "time": "12:00",
+    "sources": {
+      "temp": "a4-temp",
+      "hum_soil": "a4-hum_soil",
+      "hum_air": "a1-hum_air",
+      "co2": "a1-co2"
+    }
+  },
+  "missing_metrics": [
+    "light"
+  ],
+  "recommendations": [
+    {
+      "id": "CMD-R-a-pump",
+      "actuator_id": "a-pump",
+      "ts": "2026-01-01T12:00",
+      "action": "ON",
+      "payload": {
+        "metric": "hum_soil",
+        "reason": "low",
+        "value": 34.0
+      }
+    }
+  ],
+  "operating": true,
+  "commands": [
+    {
+      "id": "CMD-R-a-pump-2026-01-01T12:00",
+      "actuator_id": "a-pump",
+      "ts": "2026-01-01T12:00",
+      "action": "ON",
+      "payload": {
+        "metric": "hum_soil",
+        "reason": "low",
+        "value": 34.0
+      }
+    }
+  ],
+  "active_alerts": [
+    {
+      "id": "house-a-HUM_AIR_LOW",
+      "ts": "2026-01-01T12:00",
+      "zone_id": "house-a",
+      "sensor_id": "a1-hum_air",
+      "code": "HUM_AIR_LOW",
+      "severity": "warning",
+      "message": "hum_air is low"
+    },
+    {
+      "id": "house-a-HUM_SOIL_LOW",
+      "ts": "2026-01-01T12:00",
+      "zone_id": "house-a",
+      "sensor_id": "a4-hum_soil",
+      "code": "HUM_SOIL_LOW",
+      "severity": "warning",
+      "message": "hum_soil is low"
+    }
+  ],
+  "daily_report": {
+    "date": "2026-01-01",
+    "reading_count": 1000,
+    "covered_sensor_minutes": 4950.0,
+    "outside_sensor_minutes": 1180.0,
+    "percent_outside": 23.84,
+    "command_count": 49,
+    "alert_count": 14,
+    "count_source": "Replay command requests and new alert activations",
+    "coverage": "First-to-last per sensor; hold until next sample"
+  },
+  "replay_tick_count": 100,
+  "flow": [
+    "Select latest readings",
+    "Calculate recommendations",
+    "Decide commands",
+    "Aggregate daily replay"
+  ]
+}

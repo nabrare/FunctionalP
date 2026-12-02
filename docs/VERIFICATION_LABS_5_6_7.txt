@@ -1,0 +1,26 @@
+Greenhouse Labs 1–7 verification — 2026-11-25
+
+Python 3.12. Test runtime: FastAPI 0.165.0, pytest 9.2.0,
+Black 26.10.1, Ruff 0.17.6. Existing requirements-dev.txt unchanged.
+
+pytest -q: 71 passed in 1.16 s.
+Original Labs 1–4 and API checks: 42 passed.
+Lab 5: 8. Lab 6: 9. Lab 7: 8. New API checks: 4.
+One upstream Starlette/httpx TestClient deprecation warning; no failures.
+ruff check .: All checks passed.
+black --check .: 35 Python files unchanged.
+node --check web/app.js: passed.
+
+Headless Chromium checks at desktop 1360x1000 and phone 390x844:
+- All eight screens navigate, no horizontal document overflow.
+- Existing control, filters, safe-reading pipeline and cached forecast work.
+- Lab 5: 2 commands consume 4/10 readings; 4 commands consume 10/10.
+- Lab 6: all seven events update panels; alert clearing, online status,
+  command list and reset work.
+- Lab 7: default tick gives 1 command; report gives 49 command requests
+  and 14 new alerts from 100 replay ticks / 1,000 readings.
+- No JavaScript page errors.
+Screenshots inspected; original web/style.css unchanged.
+
+Output JSONs captured through the terminal demo functions.
+Lab 8 remains outside this update. No GitHub push, PR or video created.

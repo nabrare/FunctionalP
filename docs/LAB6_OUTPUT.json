@@ -1,0 +1,48 @@
+{
+  "state": {
+    "zones": {
+      "a1": {
+        "temp": 31,
+        "ts": "2026-01-01T12:00"
+      }
+    },
+    "alerts": {},
+    "commands": [
+      {
+        "id": "CMD-E2",
+        "actuator_id": "a-fan",
+        "ts": "2026-01-01T12:01",
+        "action": "ON",
+        "payload": {
+          "source": "ACTUATE"
+        }
+      }
+    ],
+    "modes": {},
+    "devices": {}
+  },
+  "events": [
+    {
+      "id": "E1",
+      "ts": "2026-01-01T12:00",
+      "name": "READING",
+      "payload": {
+        "ts": "2026-01-01T12:00",
+        "zone_id": "a1",
+        "kind": "temp",
+        "value": 31
+      }
+    },
+    {
+      "id": "E2",
+      "ts": "2026-01-01T12:01",
+      "name": "ACTUATE",
+      "payload": {
+        "ts": "2026-01-01T12:01",
+        "actuator_id": "a-fan",
+        "action": "ON"
+      }
+    }
+  ],
+  "event_count": 2
+}

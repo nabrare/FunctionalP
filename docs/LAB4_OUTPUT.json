@@ -1,0 +1,26 @@
+{
+  "value": [
+    {
+      "temp": 24,
+      "hum_air": 60,
+      "hum_soil": 28,
+      "light": 6000,
+      "co2": 600,
+      "ts": "2026-01-01T12:00",
+      "sensor_id": "a1-hum_soil",
+      "zone_id": "a1"
+    },
+    {
+      "value": {
+        "id": "ALERT-a1-hum_soil-hum_soil",
+        "ts": "2026-01-01T12:00",
+        "zone_id": "a1",
+        "sensor_id": "a1-hum_soil",
+        "code": "HUM_SOIL_LOW",
+        "severity": "warning",
+        "message": "hum_soil is low"
+      }
+    }
+  ],
+  "error": null
+}

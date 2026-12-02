@@ -1,0 +1,38 @@
+Greenhouse Labs 1–8 verification — 2026-12-02
+
+102 tests passed in 2.37 seconds.
+71 original tests retained; 8 Lab 8 tests; 3 Lab 8 API tests;
+20 independent-work tests, five additional checks per Lab 5–8.
+One upstream Starlette/httpx TestClient deprecation warning; no failures.
+
+ruff check .: All checks passed.
+black --check .: 40 Python files unchanged.
+node --check web/app.js: passed.
+
+Concurrency verification:
+- Two zone workers reach a threading.Barrier from different thread IDs.
+- Two day coroutines start before either can complete.
+- Worker errors propagate; no fake successful partial summary.
+
+Actual default weekly result:
+7 requested dates; 1 with observations; 2,000 readings;
+4 hysteresis pump transitions; 28 new alert activations;
+9,900 covered sensor-minutes; 3,055 outside sensor-minutes;
+30.86% outside-target observed sensor-time.
+Missing days are empty, not fabricated copies. Each daily controller starts OFF.
+
+Browser checks passed at desktop 1360x1000 and phone 390x844:
+all eight menu screens, original Lab 7 current tick and daily counts,
+Lab 8 one-click weekly report, seven table rows, only one observed-day bar,
+empty-week retry clears old bars, no horizontal document overflow,
+no JavaScript errors. Phone screenshots visually inspected.
+Original web/style.css and existing runtime requirements are unchanged.
+
+Lab 7 and Lab 8 terminal outputs captured in docs/LAB7_OUTPUT.json
+and docs/LAB8_OUTPUT.json. No GitHub push, PR or recording created.
+
+Verified runtime: Python 3.12
+fastapi==0.165.0
+pytest==9.2.0
+ruff==0.17.6
+black==26.10.1

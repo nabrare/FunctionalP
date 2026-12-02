@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greenhouse · Labs 1–8</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<header>
+  <button id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button>
+  <div><strong>Smart Greenhouse</strong><small>Functional Programming · Labs 1–8</small></div>
+  <span class="badge">SIMULATED</span>
+</header>
+<nav id="menu" hidden aria-label="Project screens">
+  <button data-screen="overview">Overview</button>
+  <button data-screen="data">Data</button>
+  <button data-screen="core">Functional Core</button>
+  <button data-screen="pipelines">Pipelines</button>
+  <button data-screen="async">Async/FRP</button>
+  <button data-screen="reports">Reports</button>
+  <button data-screen="tests">Tests</button>
+  <button data-screen="about">About</button>
+</nav>
+<main>
+  <section class="intro">
+    <p class="eyebrow">TOPIC 17</p><h1>Greenhouse lab demonstrations</h1>
+    <p>Load the sample data, calculate control commands, filter readings and compare forecast timings.</p>
+  </section>
+  <p id="error" role="alert"></p>
+  <section id="overview" class="screen">
+    <h2>Overview · Lab 1</h2>
+    <button id="load-seed">Load seed</button><p id="load-status" aria-live="polite"></p>
+    <div id="cards" class="cards"></div>
+    <h3>Historical reading statistics</h3>
+    <div class="scroll"><table><thead><tr><th>Parameter</th><th>Minimum</th><th>Maximum</th><th>Average</th><th>Count</th></tr></thead><tbody id="stats-rows"></tbody></table></div>
+  </section>
+  <section id="data" class="screen" hidden>
+    <h2>Data · Lab 1</h2><p>Two greenhouses contain eight beds. Twenty sensors provide 2,000 historical readings. Eight actuators and twelve rules support the control demo.</p>
+    <h3>Zones</h3><pre id="zones"></pre><h3>Plant profiles</h3><pre id="profiles"></pre>
+    <h3>First 10 historical readings</h3><pre id="seed-sample"></pre>
+  </section>
+  <section id="core" class="screen" hidden>
+    <h2>Functional Core · Lab 1</h2>
+    <p>Enter a snapshot. The crop profile and rules determine recommended commands. Commands are simulated; manual mode and closed operating hours prevent execution.</p>
+    <form id="controls">
+      <label>Greenhouse<select id="zone"><option value="house-a">A · Tomato</option><option value="house-b">B · Lettuce</option></select></label>
+      <label>Mode<select id="mode"><option value="auto">Auto</option><option value="manual">Manual</option></select></label>
+      <label>Temperature °C<input id="temperature" type="number" min="-20" max="60" step="0.1" value="31" required></label>
+      <label>Air humidity %<input id="humidity" type="number" min="0" max="100" value="60" required></label>
+      <label>Soil humidity %<input id="soil" type="number" min="0" max="100" value="28" required></label>
+      <label>Light lx<input id="light" type="number" min="0" value="3000" required></label>
+      <label>CO₂ ppm<input id="co2" type="number" min="0" value="600" required></label>
+      <label>Time<input id="control-time" type="time" value="12:00" required></label>
+      <button type="submit">Calculate commands</button>
+    </form>
+    <p id="control-summary" aria-live="polite"></p><pre id="control-result"></pre>
+    <h3>Lab 4 safe reading pipeline</h3>
+    <p>Accept a reading → create a new snapshot → check for an alert. Missing sensors and invalid values return explicit results.</p>
+    <form id="reading-controls">
+      <label>Sensor ID<input id="reading-sensor" list="sensor-options" value="a1-hum_soil" required><datalist id="sensor-options"></datalist></label>
+      <label>Timestamp<input id="reading-time" type="text" value="2026-01-01T12:00" required></label>
+      <label>Value<input id="reading-value" type="number" step="0.1" value="28" required></label>
+      <button type="submit">Process reading</button>
+    </form>
+    <p id="reading-summary" aria-live="polite"></p><pre id="reading-result"></pre>
+    <h3>Lab 7 Control Tick → Commands → Daily Report</h3>
+    <form id="service-controls">
+      <label>Greenhouse<select id="service-zone"><option value="house-a">A · Tomato</option><option value="house-b">B · Lettuce</option></select></label>
+      <label>Tick time<input id="service-now" type="datetime-local" value="2026-01-01T12:00" required></label>
+      <button type="submit">Run control tick</button>
+    </form>
+    <p id="service-summary" aria-live="polite"></p>
+    <p>Latest readings → recommendations → operating-hours decision. Missing parameters use neutral defaults and are listed in the result.</p>
+    <pre id="service-steps"></pre>
+    <button data-screen="reports">View daily report</button>
+
+  </section>
+  <section id="pipelines" class="screen" hidden>
+    <h2>Pipelines · Lab 2</h2>
+    <p>Choose a zone, sensor type and time period. A greenhouse selection includes its descendant beds.</p>
+    <form id="filter-controls">
+      <label>Zone<select id="filter-zone"></select></label>
+      <label>Sensor type<select id="filter-kind"><option value="hum_soil">Soil humidity</option><option value="temp">Temperature</option><option value="hum_air">Air humidity</option><option value="light">Light</option><option value="co2">CO₂</option></select></label>
+      <label>Start<input id="filter-start" type="datetime-local" value="2026-01-01T06:00" required></label>
+      <label>End<input id="filter-end" type="datetime-local" value="2026-01-01T14:15" required></label>
+      <button type="submit">Filter readings</button>
+    </form>
+    <p id="filter-summary" aria-live="polite"></p><pre id="filter-result"></pre>
+    <h3>Lab 5 Lazy hysteresis control</h3>
+    <p>Pull commands from ten simulated minute readings. The pump turns ON at or below 40%, OFF at or above 45%, and retains its state between those limits.</p>
+    <form id="lazy-controls">
+      <label>Minimum minutes between switches<input id="lazy-minutes" type="number" min="0" max="10" value="3" required></label>
+      <label>Maximum commands to pull<input id="lazy-limit" type="number" min="1" max="10" value="2" required></label>
+      <button type="submit">Run lazy control</button>
+    </form>
+    <p id="lazy-summary" aria-live="polite"></p><pre id="lazy-result"></pre>
+    <p>Lab 7 uses composed services. Run a control tick in Functional Core and inspect the daily report in Reports.</p>
+    <button data-screen="core">Open control service</button>
+
+    <h3>Lab 3 forecast</h3><p>Reports demonstrates recursive smoothing and compares an uncached forecast with a cache hit.</p>
+    <button data-screen="reports">Open forecast</button>
+  </section>
+  <section id="async" class="screen" hidden>
+    <h2>Async/FRP · Lab 6 Event processing</h2>
+    <p>Publish a simulated event. Pure subscribers return new view state; the panels update after each event. This demo keeps up to 40 events in your browser. Reset starts a new trace.</p>
+    <div id="event-buttons">
+      <button data-event="READING">Reading 31 °C</button>
+      <button data-event="MODE_TICK">Mode tick</button>
+      <button data-event="ACTUATE">Actuate fan</button>
+      <button data-event="ALERT_RAISED">Raise alert</button>
+      <button data-event="ALERT_CLEARED">Clear alert</button>
+      <button data-event="DEVICE_OFFLINE">Device offline</button>
+      <button data-event="DEVICE_ONLINE">Device online</button>
+      <button id="event-reset">Reset events</button>
+    </div>
+    <p id="event-summary" aria-live="polite">No events yet.</p>
+    <h3>Live zone state</h3><pre id="event-zones">{}</pre>
+    <h3>Active alerts</h3><pre id="event-alerts">{}</pre>
+    <h3>Commands and operating modes</h3><pre id="event-actions">{}</pre>
+    <h3>Device status</h3><pre id="event-devices">{}</pre>
+    <h3>Event trace</h3><pre id="event-history">[]</pre>
+    <h3>Lab 8 · Concurrent weekly simulation</h3>
+    <p>Run the earlier labs together: reading events → lazy pump control → cached soil forecasts → alerts → weekly report. Days and greenhouses run concurrently in worker threads.</p>
+    <form id="weekly-controls">
+      <label>Week starts<input id="weekly-start" type="date" value="2026-01-01" required></label>
+      <button type="submit">Run weekly integration</button>
+    </form>
+    <p id="weekly-summary" aria-live="polite">Run a week to see the results.</p>
+    <p>The classroom dataset contains observations for 1 January 2026 only. Other dates remain empty; no readings are invented.</p>
+    <pre id="weekly-flow"></pre>
+    <button data-screen="reports">View weekly report</button>
+  </section>
+  <section id="reports" class="screen" hidden>
+    <h2>Reports · Lab 3</h2><h3>Soil forecast (cached)</h3>
+    <p>The benchmark uses 10,000 synthetic readings. Watering adds a simulated five percentage points during 06:30–06:40 and 18:30–18:40. A larger smoothing window reacts more slowly.</p>
+    <form id="forecast-controls">
+      <label>Greenhouse<select id="forecast-zone"><option value="house-a">A · Tomato</option><option value="house-b">B · Lettuce</option></select></label>
+      <label>Date<input id="forecast-day" type="date" value="2026-01-01" required></label>
+      <label>Smoothing window<input id="forecast-window" type="number" min="1" max="1440" value="60" required></label>
+      <label>Watering<select id="forecast-irrigation"><option value="true">Enabled</option><option value="false">Disabled</option></select></label>
+      <button type="submit">Measure forecast</button>
+    </form>
+    <p id="forecast-summary" aria-live="polite">Run the forecast to see measured timings.</p><pre id="forecast-result"></pre>
+    <button id="download" disabled>Download forecast report</button>
+    <h3>Lab 4 latest reading result</h3>
+    <p>Process a reading in Functional Core to inspect its accepted value, optional alert or validation error here.</p>
+    <pre id="reading-report">No reading processed yet.</pre>
+    <h3>Lab 5 lazy control report</h3><pre id="lazy-report">Run lazy control in Pipelines.</pre>
+    <h3>Lab 7 daily report</h3>
+    <p>Counts come from a simulated replay at historical reading timestamps. The percentage is time-weighted over each sensor's first-to-last observation; it is not a percentage of sample counts or an extrapolated whole day.</p>
+    <pre id="daily-report">Run control tick in Functional Core.</pre>
+    <h3>Lab 8 weekly report</h3>
+    <p>Lab 8 counts actual hysteresis state changes in the simulation. Lab 7 counts stateless command requests; these totals have different meanings. Percentages use observed sensor-time.</p>
+    <div class="scroll"><table><thead><tr><th>Date</th><th>Readings</th><th>Commands</th><th>Alerts</th><th>Outside target</th></tr></thead><tbody id="weekly-rows"></tbody></table></div>
+    <div id="weekly-bars" aria-label="Daily percentage of observed sensor-time outside target"></div>
+    <pre id="weekly-result">Run weekly integration in Async/FRP.</pre>
+
+  </section>
+  <section id="tests" class="screen" hidden>
+    <h2>Tests</h2><p>Run these commands in the project terminal. This page does not execute tests.</p>
+    <pre>python -m pytest -q
+python -m ruff check .
+python -m black --check .</pre>
+  </section>
+  <section id="about" class="screen" hidden>
+    <h2>About</h2><p>Dzhanadulla Nabiy · Topic 17 · Functional Programming</p>
+    <p>Lab 1: pure calculations, immutable records and map/filter/reduce.</p>
+    <p>Lab 2: three closure predicates and two recursive algorithms.</p>
+    <p>Lab 3: recursive exponential smoothing, memoization and real timings.</p>
+    <p>Lab 4: Maybe and Either for missing sensors, invalid readings and optional alerts.</p>
+    <p>Lab 5: yield generators, on-demand processing and hysteresis.</p>
+    <p>Lab 6: event bus with pure view-state subscribers.</p>
+    <p>Lab 7: composition, injected dependencies and thin service facades.</p>
+    <p>Lab 8: concurrent day/zone simulation and the integrated weekly report.</p>
+  </section>
+</main>
+<footer>Educational simulation · No physical devices are controlled</footer>
+</body>
+</html>

@@ -1,0 +1,256 @@
+{
+  "days": [
+    {
+      "date": "2026-01-01",
+      "zones": [
+        {
+          "date": "2026-01-01",
+          "reading_count": 1000,
+          "covered_sensor_minutes": 4950.0,
+          "outside_sensor_minutes": 1180.0,
+          "percent_outside": 23.84,
+          "command_count": 2,
+          "alert_count": 14,
+          "count_source": "Lab 5 pump transitions and new alert activations",
+          "coverage": "First-to-last per sensor; hold until next sample",
+          "zone_id": "house-a",
+          "controller_sensor": "a1-hum_soil",
+          "commands": [
+            {
+              "id": "LAZY-a-pump-a1-hum_soil-60",
+              "actuator_id": "a-pump",
+              "ts": "2026-01-01T11:00",
+              "action": "ON",
+              "payload": {
+                "metric": "hum_soil",
+                "value": 40.0
+              }
+            },
+            {
+              "id": "LAZY-a-pump-a1-hum_soil-80",
+              "actuator_id": "a-pump",
+              "ts": "2026-01-01T12:40",
+              "action": "OFF",
+              "payload": {
+                "metric": "hum_soil",
+                "value": 70.0
+              }
+            }
+          ],
+          "forecasts": [
+            {
+              "zone_id": "a1",
+              "last_forecast": 54.17072262099898,
+              "same_cached_object": true
+            },
+            {
+              "zone_id": "a2",
+              "last_forecast": 54.17072262099898,
+              "same_cached_object": true
+            },
+            {
+              "zone_id": "a3",
+              "last_forecast": 54.17072262099898,
+              "same_cached_object": true
+            },
+            {
+              "zone_id": "a4",
+              "last_forecast": 54.17072262099898,
+              "same_cached_object": true
+            }
+          ],
+          "event_count": 1002,
+          "final_zones": {
+            "a1": {
+              "co2": 640,
+              "ts": "2026-01-01T14:15",
+              "hum_air": 74,
+              "hum_soil": 60.5,
+              "temp": 21
+            },
+            "a2": {
+              "hum_soil": 60.5,
+              "ts": "2026-01-01T14:15",
+              "temp": 21
+            },
+            "a3": {
+              "hum_soil": 60.5,
+              "ts": "2026-01-01T14:15",
+              "temp": 21
+            },
+            "a4": {
+              "hum_soil": 60.5,
+              "ts": "2026-01-01T14:15",
+              "temp": 21
+            }
+          }
+        },
+        {
+          "date": "2026-01-01",
+          "reading_count": 1000,
+          "covered_sensor_minutes": 4950.0,
+          "outside_sensor_minutes": 1875.0,
+          "percent_outside": 37.88,
+          "command_count": 2,
+          "alert_count": 14,
+          "count_source": "Lab 5 pump transitions and new alert activations",
+          "coverage": "First-to-last per sensor; hold until next sample",
+          "zone_id": "house-b",
+          "controller_sensor": "b1-hum_soil",
+          "commands": [
+            {
+              "id": "LAZY-b-pump-b1-hum_soil-50",
+              "actuator_id": "b-pump",
+              "ts": "2026-01-01T10:10",
+              "action": "ON",
+              "payload": {
+                "metric": "hum_soil",
+                "value": 45.0
+              }
+            },
+            {
+              "id": "LAZY-b-pump-b1-hum_soil-80",
+              "actuator_id": "b-pump",
+              "ts": "2026-01-01T12:40",
+              "action": "OFF",
+              "payload": {
+                "metric": "hum_soil",
+                "value": 70.0
+              }
+            }
+          ],
+          "forecasts": [
+            {
+              "zone_id": "b1",
+              "last_forecast": 54.17072262099898,
+              "same_cached_object": true
+            },
+            {
+              "zone_id": "b2",
+              "last_forecast": 54.17072262099898,
+              "same_cached_object": true
+            },
+            {
+              "zone_id": "b3",
+              "last_forecast": 54.17072262099898,
+              "same_cached_object": true
+            },
+            {
+              "zone_id": "b4",
+              "last_forecast": 54.17072262099898,
+              "same_cached_object": true
+            }
+          ],
+          "event_count": 1002,
+          "final_zones": {
+            "b1": {
+              "hum_air": 74,
+              "ts": "2026-01-01T14:15",
+              "hum_soil": 60.5,
+              "light": 6900,
+              "temp": 21
+            },
+            "b2": {
+              "hum_soil": 60.5,
+              "ts": "2026-01-01T14:15",
+              "temp": 21
+            },
+            "b3": {
+              "hum_soil": 60.5,
+              "ts": "2026-01-01T14:15",
+              "temp": 21
+            },
+            "b4": {
+              "hum_soil": 60.5,
+              "ts": "2026-01-01T14:15",
+              "temp": 21
+            }
+          }
+        }
+      ],
+      "reading_count": 2000,
+      "command_count": 4,
+      "alert_count": 28,
+      "covered_sensor_minutes": 9900.0,
+      "outside_sensor_minutes": 3055.0,
+      "percent_outside": 30.86
+    },
+    {
+      "date": "2026-01-02",
+      "zones": [],
+      "reading_count": 0,
+      "command_count": 0,
+      "alert_count": 0,
+      "covered_sensor_minutes": 0,
+      "outside_sensor_minutes": 0,
+      "percent_outside": null
+    },
+    {
+      "date": "2026-01-03",
+      "zones": [],
+      "reading_count": 0,
+      "command_count": 0,
+      "alert_count": 0,
+      "covered_sensor_minutes": 0,
+      "outside_sensor_minutes": 0,
+      "percent_outside": null
+    },
+    {
+      "date": "2026-01-04",
+      "zones": [],
+      "reading_count": 0,
+      "command_count": 0,
+      "alert_count": 0,
+      "covered_sensor_minutes": 0,
+      "outside_sensor_minutes": 0,
+      "percent_outside": null
+    },
+    {
+      "date": "2026-01-05",
+      "zones": [],
+      "reading_count": 0,
+      "command_count": 0,
+      "alert_count": 0,
+      "covered_sensor_minutes": 0,
+      "outside_sensor_minutes": 0,
+      "percent_outside": null
+    },
+    {
+      "date": "2026-01-06",
+      "zones": [],
+      "reading_count": 0,
+      "command_count": 0,
+      "alert_count": 0,
+      "covered_sensor_minutes": 0,
+      "outside_sensor_minutes": 0,
+      "percent_outside": null
+    },
+    {
+      "date": "2026-01-07",
+      "zones": [],
+      "reading_count": 0,
+      "command_count": 0,
+      "alert_count": 0,
+      "covered_sensor_minutes": 0,
+      "outside_sensor_minutes": 0,
+      "percent_outside": null
+    }
+  ],
+  "reading_count": 2000,
+  "command_count": 4,
+  "alert_count": 28,
+  "covered_sensor_minutes": 9900.0,
+  "outside_sensor_minutes": 3055.0,
+  "percent_outside": 30.86,
+  "days_with_data": 1,
+  "data_source": "Classroom seed observations; missing days stay empty",
+  "execution": "asyncio.gather with asyncio.to_thread zone workers",
+  "flow": [
+    "Load seed",
+    "READING events and lazy stream",
+    "Hysteresis pump transitions",
+    "Cached soil forecasts",
+    "Rules and alerts",
+    "Weighted weekly report"
+  ]
+}

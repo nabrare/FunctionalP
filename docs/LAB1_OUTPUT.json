@@ -1,0 +1,43 @@
+{
+  "soil_stats": {
+    "min": 30.5,
+    "max": 70.0,
+    "avg": 53.25,
+    "count": 800
+  },
+  "commands": [
+    {
+      "id": "CMD-R-a-fan",
+      "actuator_id": "a-fan",
+      "ts": "2026-01-01T12:00",
+      "action": "ON",
+      "payload": {
+        "metric": "temp",
+        "reason": "high",
+        "value": 31
+      }
+    },
+    {
+      "id": "CMD-R-a-pump",
+      "actuator_id": "a-pump",
+      "ts": "2026-01-01T12:00",
+      "action": "ON",
+      "payload": {
+        "metric": "hum_soil",
+        "reason": "low",
+        "value": 28
+      }
+    },
+    {
+      "id": "CMD-R-a-lamp",
+      "actuator_id": "a-lamp",
+      "ts": "2026-01-01T12:00",
+      "action": "ON",
+      "payload": {
+        "metric": "light",
+        "reason": "low",
+        "value": 3000
+      }
+    }
+  ]
+}

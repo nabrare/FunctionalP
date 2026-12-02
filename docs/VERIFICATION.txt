@@ -1,0 +1,37 @@
+Greenhouse Labs 1-4 verification — 2026-10-14
+Python 3.12; versions recorded in requirements-lock.txt.
+
+pytest -q: 42 passed in 0.56 s.
+Lab 1: 8 tests. Lab 2: 8. Lab 3: 8. Lab 4: 10.
+API and full-skeleton checks: 8.
+ruff check .: All checks passed.
+black --check .: 26 Python files would be left unchanged.
+node --check web/app.js: passed.
+
+Seed satisfies count/reference checks:
+2 top-level greenhouses, 8 beds, 20 sensors, 8 actuators,
+2,000 historical readings, 2 plant profiles, 12 rules.
+
+Actual 10,000-reading benchmark:
+Uncached 9.149783 ms; cached 1.346495 ms.
+Cache hit: True. Equal results: True.
+Times vary by host and load. Tests do not require a fixed ratio.
+
+Real headless Chromium UI checks passed at desktop 1360x1000 and phone 390x844:
+- Seed loading, count cards and five parameter-statistic rows.
+- All eight required menu screens navigate.
+- No horizontal document overflow on any screen.
+- Default commands and Manual mode.
+- Greenhouse subtree / bed / time filters and operating slots.
+- Lab 4: accepted 28 with alert, accepted 55 without alert,
+  rejected 101 and missing sensor, then successful retry.
+- Latest pipeline result matches Reports.
+- Measured soil forecast, equal outputs and download filename.
+- No JavaScript page errors.
+Desktop/phone screenshots visually inspected; existing green design retained.
+
+Study guide: 16 rendered pages, all visually inspected.
+No blank overflow pages, clipped code, broken tables or title borders.
+
+One upstream Starlette/httpx TestClient deprecation warning; no failures.
+No warning was suppressed. No GitHub publishing or recording was performed.

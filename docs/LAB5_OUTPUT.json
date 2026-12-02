@@ -1,0 +1,69 @@
+{
+  "total_readings": 10,
+  "consumed_before_next": 0,
+  "consumed_readings": 10,
+  "commands": [
+    {
+      "id": "LAZY-a-pump-L0",
+      "actuator_id": "a-pump",
+      "ts": "2026-01-01T12:00",
+      "action": "ON",
+      "payload": {
+        "metric": "hum_soil",
+        "value": 38
+      }
+    },
+    {
+      "id": "LAZY-a-pump-L3",
+      "actuator_id": "a-pump",
+      "ts": "2026-01-01T12:03",
+      "action": "OFF",
+      "payload": {
+        "metric": "hum_soil",
+        "value": 46
+      }
+    },
+    {
+      "id": "LAZY-a-pump-L6",
+      "actuator_id": "a-pump",
+      "ts": "2026-01-01T12:06",
+      "action": "ON",
+      "payload": {
+        "metric": "hum_soil",
+        "value": 39
+      }
+    },
+    {
+      "id": "LAZY-a-pump-L9",
+      "actuator_id": "a-pump",
+      "ts": "2026-01-01T12:09",
+      "action": "OFF",
+      "payload": {
+        "metric": "hum_soil",
+        "value": 47
+      }
+    }
+  ],
+  "command_count": 4,
+  "thresholds": {
+    "profile_id": "tomato",
+    "sensor_id": "a1-hum_soil",
+    "actuator_id": "a-pump",
+    "side": "low",
+    "on": 40,
+    "off": 45,
+    "min_minutes": 3
+  },
+  "sample_values": [
+    38,
+    41,
+    46,
+    46,
+    39,
+    39,
+    39,
+    47,
+    47,
+    47
+  ]
+}
